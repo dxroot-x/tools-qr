@@ -1,0 +1,2 @@
+{{define "title"}}Generate QR{{end}}{{define "top_title"}}Generate QR{{end}}{{define "content"}}<div class="tool-page"><div class="tool-header"><h1>Generate QR Code</h1><p>Create QR codes from text or URLs</p></div>
+<form hx-post="/generate" hx-target="#qr-result" hx-swap="innerHTML"><div class="form-group"><label>Text or URL</label><input type="text" name="text" placeholder="https://example.com"></div><button type="submit" class="btn btn-primary">Generate QR</button></form><div id="qr-result" style="margin-top:1rem"></div></div>{{end}}

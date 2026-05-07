@@ -1,0 +1,3 @@
+package main
+import ("log";"net/http";"os";"github.com/dxroot-x/tools-qr/handler")
+func main(){port:=os.Getenv("PORT");if port==""{port="8080"};mux:=http.NewServeMux();mux.HandleFunc("GET /static/",func(w http.ResponseWriter,r *http.Request){w.Header().Set("Cache-Control","public, max-age=3600");http.StripPrefix("/static/",http.FileServer(http.Dir("static"))).ServeHTTP(w,r)});mux.HandleFunc("GET /",handler.Home);mux.HandleFunc("GET /generate",handler.GeneratePage);mux.HandleFunc("POST /generate",handler.Generate);mux.HandleFunc("GET /read",handler.ReadPage);log.Printf("tools-qr on :%s",port);log.Fatal(http.ListenAndServe(":"+port,mux))}
